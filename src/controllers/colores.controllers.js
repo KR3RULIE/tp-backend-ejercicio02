@@ -41,3 +41,32 @@ export const crearColores = async (req, res) => {
   }
 };
 
+export const editarColor = async (req, res) => {
+  try {
+    const colorEditado = await Color.findByIdAndUpdate(req.params.id, req.body);
+    if (!colorEditado) {
+      res.status(404).json({ mensaje: "Color no encontrado" });
+    }
+    res.status(200).json({ mensaje: "Color editado exitosamente" });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al intentar editar el color" });
+  }
+};
+
+export const borrarColor = async (req, res) => {
+  try {
+    const colorBuscado = await Color.findByIdAndDelete(req.params.id);
+    if (!colorBuscado) {
+      res.status(404).json({ mensaje: "Color no encontrado" });
+    }
+    res
+      .status(200)
+      .json({
+        mensaje: `Color <${colorBuscado.color}> fue borrado exitosamente`,
+      });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ mensaje: "Error al intentar borrar el color" });
+  }
+};
