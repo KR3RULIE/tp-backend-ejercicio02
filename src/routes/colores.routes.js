@@ -1,8 +1,9 @@
 import { Router } from "express";
-import { test } from "../controllers/colores.controllers.js";
+import { leerColores, test } from "../controllers/colores.controllers.js";
 
 const router = Router();
 
 router.route("/test").get(test);
+router.route("/").get(leerColores);
 
 export default router;
