@@ -3,6 +3,6 @@ import { Router } from "express";
 
 const router = Router();
 
-router.use("colore", coloresRoutes);
+router.use("/colores", coloresRoutes);
 
 export default router;
