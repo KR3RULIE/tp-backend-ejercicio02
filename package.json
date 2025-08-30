@@ -1,0 +1,25 @@
+{
+  "name": "tp-backend-ejercicio02",
+  "version": "1.0.0",
+  "description": "Este sera el backend para una lista de colores",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --env-file .env --watch index.js"
+  },
+  "type": "module",
+  "keywords": [
+    "backend",
+    "nodejs",
+    "mongodb",
+    "esmodules"
+  ],
+  "author": "KR3RULIE",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0",
+    "morgan": "^1.10.1"
+  }
+}
